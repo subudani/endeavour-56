@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Endeavour 56</title>
+<meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><meta property="og:title" content="Endeavour 56"><meta property="og:description" content="Tap to take your seat at the 56 table."><meta name="theme-color" content="#123c49">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#123c49;--deep:#0b2a34;--line:#2b5c6b;--ink:#f3fafb;--dim:#a9c9d1;--a:#ff9c86;--b:#93d6ff;--hot:#fff27a}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 Rubik,system-ui,sans-serif;overflow:hidden;-webkit-tap-highlight-color:transparent}
+button,input,select{font:inherit;color:inherit}
+button{min-height:44px;border:0;border-radius:10px;background:#235564;padding:0 14px;font-weight:500;cursor:pointer}
+button:disabled{opacity:.35;cursor:default}
+button.go{background:var(--hot);color:#1b2a10;font-weight:700}
+input,select{width:100%;min-height:44px;border:1px solid var(--line);border-radius:10px;background:var(--deep);padding:0 12px}
+:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+#app{height:100dvh;max-width:620px;margin:auto;display:flex;flex-direction:column}
+header{display:flex;align-items:center;gap:8px;padding:6px 8px;font-size:14px}
+header .sc{border-radius:8px;padding:3px 9px;font-weight:700;color:#10252c;white-space:nowrap}
+.ta{background:var(--a)}.tb{background:var(--b)}
+#con{flex:1;text-align:center;line-height:1.25}#con b{font-size:18px}
+.ic{width:44px;padding:0;position:relative;font-size:14px;flex:none}
+.ic i{position:absolute;top:-3px;right:-3px;background:var(--hot);color:#222;border-radius:9px;min-width:18px;font:700 13px/18px Rubik}
+#table{position:relative;flex:1;min-height:200px;margin:0 6px}
+#felt{position:absolute;inset:7% 13%;border-radius:120px;background:var(--deep);border:6px solid #3a7384}
+.seat{position:absolute;transform:translate(-50%,-50%);width:27%;max-width:150px;border-radius:10px;color:#10252c;text-align:center;padding:4px 5px;font-size:14px;line-height:1.2;font-weight:500;z-index:2}
+.seat .nm{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.seat b{display:block;font-size:16px;white-space:nowrap}
+.seat.turn{box-shadow:0 0 0 4px var(--hot)}
+.seat.off .nm{opacity:.55}
+.seat em{position:absolute;top:-9px;left:-6px;background:#10252c;color:#fff;font:700 13px/18px Rubik;padding:0 6px;border-radius:9px}
+.card{width:46px;height:66px;border-radius:7px;background:#fff;color:#14181c;position:relative;font-weight:800;line-height:1;box-shadow:0 1px 4px #0008;padding:0;min-height:0;flex:none;user-select:none}
+.card.r{color:#cf1026}
+.card u{position:absolute;left:4px;top:4px;text-decoration:none;font-size:19px;text-align:center;width:22px}
+.card u small{display:block;font-size:15px;font-weight:400}
+.card s{position:absolute;right:4px;bottom:3px;text-decoration:none;font-size:27px;font-weight:400}
+#table .card{position:absolute;transform:translate(-50%,-50%);z-index:1}
+#table .card.new{animation:in .22s ease-out}
+@keyframes in{from{opacity:0;scale:1.4}}
+#table .card.win{outline:4px solid var(--hot);z-index:3}
+#mid{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);text-align:center;width:52%;z-index:4;font-size:16px;color:var(--dim)}
+#mid .p{display:inline-block;background:#061a21ee;color:var(--ink);border-radius:10px;padding:6px 12px;font-weight:500}
+#mid .tr{font-size:13px;padding:5px 4px;max-width:78px;overflow-wrap:anywhere;line-height:1.2}#mid .tr b{display:block}
+#say{min-height:26px;text-align:center;font-size:15px;color:var(--dim);padding:2px 10px}
+#say{display:flex;gap:14px;align-items:center;justify-content:center}#say button{color:var(--ink);font-weight:500}
+#say.me{background:var(--hot);color:#1b2a10!important;border-radius:10px;margin:2px 8px;padding:4px 10px;animation:pulse 1.2s ease-in-out 3}
+@keyframes pulse{50%{scale:1.03}}
+#say.me button{background:#1b2a10;color:#fff}
+#say{flex-wrap:wrap;gap:6px 8px!important}#say button{min-height:40px;font-size:14px;padding:0 11px}
+#say.late span{color:#ffc2b3;width:100%}
+.wa{display:flex;align-items:center;min-height:40px;border-radius:10px;background:#1f8a56;color:#fff!important;padding:0 11px;font-size:14px;text-decoration:none;font-weight:500}.wa span{color:#fff!important;width:auto!important}
+#vox{background:var(--deep);border-radius:14px 14px 0 0;padding:8px 8px 0;display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+#vox+#pad{border-radius:0}#vox input{flex:1 1 160px;width:auto;border-color:#3a7384;font-size:17px}#vox input.on{border-color:var(--hot);box-shadow:0 0 0 2px var(--hot)}
+#vm{flex-basis:100%;font-size:14px;color:var(--dim);min-height:20px}#vm b{color:var(--hot);font-size:20px}
+.wv{display:inline-block;width:11px;height:11px;vertical-align:-1px;background:linear-gradient(90deg,#10252c 2px,#0000 2px 4px,#10252c 4px 6px,#0000 6px 8px,#10252c 8px 10px,#0000 10px);clip-path:polygon(0 35%,20% 35%,20% 0,60% 0,60% 20%,100% 20%,100% 80%,60% 80%,60% 100%,20% 100%,20% 65%,0 65%)}
+#vt[hidden]~#vm{flex:1 1 180px;order:-1;min-height:44px}
+#hand{display:flex;justify-content:center;padding:12px 8px 10px;min-height:104px}
+#hand .card{width:60px;height:84px;margin-left:-12px;transition:translate .12s}
+#hand .card:first-child{margin-left:0}
+#hand .card u{font-size:23px}#hand .card s{font-size:32px}
+#hand .card.no{filter:brightness(.55)}
+#hand .card.up{translate:0 -12px;outline:4px solid var(--hot);z-index:2}
+#pad{background:var(--deep);padding:8px;border-radius:14px 14px 0 0}
+#pad .row{display:flex;gap:6px;margin-bottom:7px}
+#pad .row button{flex:1;padding:0;font-size:15px}#pad .act button{flex:1 1 auto;padding:0 4px;font-size:14px}#pad .act .go{font-size:16px;white-space:nowrap;flex-grow:2!important}
+#pad .su button{font-size:24px;background:#fff;color:#14181c}#pad .su .r{color:#cf1026}#pad .su .t{font-size:16px}
+#pad button.on{background:var(--hot)!important;color:#1b2a10}
+#pad .num{overflow-x:auto;scroll-snap-type:x proximity}#pad .num button{flex:0 0 50px;scroll-snap-align:start;font-weight:700}#pad .num .pl_{background:#123c49;border:1px solid #3a7384;flex-basis:44px}
+#pad .row:last-child{margin:0}#pad .go{flex:2!important;font-size:18px}
+.veil{position:fixed;inset:0;background:#04141acc;z-index:20;display:flex;align-items:flex-end;justify-content:center}
+.sheet{background:var(--bg);width:100%;max-width:620px;max-height:92dvh;overflow-y:auto;border-radius:18px 18px 0 0;padding:16px}
+.sheet h2{font-size:22px;margin:0 0 10px;line-height:1.1;display:flex;justify-content:space-between;align-items:center}
+.sheet h3{font-size:17px;margin:20px 0 8px}
+.sheet p{margin:6px 0 10px;color:var(--dim)}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.lab{display:flex;align-items:center;gap:8px;border-radius:10px;padding:3px 3px 3px 9px;color:#10252c;font-weight:700}.lab select{color:var(--ink);font-weight:400}
+.lk{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:6px;margin-bottom:7px}
+.lk a{min-height:44px;border-radius:10px;background:#1f8a56;color:#fff;padding:0 12px;display:flex;align-items:center;text-decoration:none;font-weight:500}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.acts button{flex:1}
+.lg{border-top:1px solid var(--line);padding:8px 0;font-size:15px;display:flex;gap:10px;justify-content:space-between}
+.tk{display:flex;gap:4px;align-items:center;flex-wrap:wrap;border-top:1px solid var(--line);padding:7px 0;font-size:14px}
+.tk span{background:#fff;color:#14181c;border-radius:5px;padding:1px 5px;font-weight:700}.tk .r{color:#cf1026}.tk .w{outline:3px solid var(--hot)}
+.chk{display:flex;gap:10px;align-items:center;min-height:44px}.chk input{width:22px;min-height:22px}
+#msgs{max-height:44dvh;overflow-y:auto}#msgs div{padding:5px 0;overflow-wrap:anywhere}
+#flash{position:fixed;left:50%;top:58px;translate:-50% 0;z-index:15;pointer-events:none;background:#fff;color:#10252c;border-radius:14px;padding:8px 20px;text-align:center;box-shadow:0 6px 24px #000a;opacity:0;white-space:nowrap;font-weight:500}
+#flash b{display:block;font-size:30px;line-height:1.1}
+#flash.go{animation:fl 1.9s}@keyframes fl{0%{opacity:0;scale:.8}10%,80%{opacity:1;scale:1}100%{opacity:0}}
+@media (prefers-reduced-motion:reduce){#flash.go{opacity:1}}
+#net{position:fixed;inset:0 0 auto;z-index:50;background:#b3261e;color:#fff;text-align:center;padding:8px;font-weight:500}
+.big{display:flex;align-items:center;justify-content:center;min-height:54px;border-radius:12px;background:#235564;color:var(--ink);text-decoration:none;font-weight:700;width:100%;margin-bottom:10px;font-size:18px}
+.pl{border-top:1px solid var(--line);padding:9px 0}.pl .g2{margin-bottom:7px}.pl .g2 a{min-height:44px;border-radius:10px;background:#1f8a56;color:#fff;display:flex;align-items:center;justify-content:center;text-decoration:none;font-weight:500}
+.seat .st{position:absolute;right:-5px;top:-8px;font:700 13px/18px Rubik;background:#b3261e;color:#fff;border-radius:9px;padding:0 6px}
+#toast{position:fixed;left:50%;top:140px;transform:translateX(-50%);background:var(--hot);color:#1b2a10;padding:9px 16px;border-radius:10px;font-weight:500;z-index:40;width:max-content;max-width:90vw}
+.home{padding:22px 16px;overflow-y:auto;height:100%}.home h1{font-size:40px;line-height:1.05;margin:0 0 8px;font-weight:800}
+.home input{margin-bottom:8px}
+@media(max-height:680px){#hand{min-height:92px;padding-top:10px}#hand .card{height:74px}#hand .card s{font-size:25px}}
+</style></head><body>
+<div id="app"><div class="home"><h1>Endeavour 56</h1><p>Opening the table…</p></div></div>
+<div id="over"></div><div id="flash" role="status" aria-live="assertive"></div><div id="net" hidden>No connection. Reconnecting…</div><div id="toast" role="status" hidden></div>
+<script>
+{
+let KEY=location.hash.slice(1);
+if(KEY.length!==16)KEY='';
+const $=s=>document.querySelector(s),app=$('#app'),over=$('#over');
+const esc=t=>String(t).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const SY={S:'♠',H:'♥',C:'♣',D:'♦'},red=s=>s==='H'||s==='D';
+const rk=c=>c[0]==='T'?'10':c[0];
+// The table itself runs on Google Apps Script; this page only shows it.
+const API='https://script.google.com/macros/s/AKfycbzfn0YQ3yBwL5iPvhEb0CBBrjvSJutOBqnahBPdTuaG65dNaMQOe6IVOfAzYN70Tfx8/exec';
+const call=req=>new Promise((ok,no)=>{setTimeout(no,req.hold?35000:20000,Error('slow'));
+  fetch(API,{method:'POST',credentials:'omit',referrerPolicy:'no-referrer',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(Object.assign({k:KEY,h:document.hidden,c:clipId||undefined},req))}).then(r=>{if(!r.ok)throw Error(r.status);return r.json()}).then(ok,no)});
+let V=null,sel='',bid={},sheet='',hold=0,lastN=-1,seenChat=0,busy=false,fails=0,quiet=0,setup=null,shown='',wasTurn=false,tt,joined=false,t0=0,alarm=0,ac=null,wake=null,running=false;
+let pref={sound:true,voice:true};try{Object.assign(pref,JSON.parse(localStorage.getItem('e56p')||'{}'))}catch(e){}
+const POS={4:[[50,93],[86,50],[50,7],[14,50]],6:[[50,93],[86,70],[86,30],[50,7],[14,30],[14,70]],8:[[50,93],[86,76],[86,50],[86,24],[50,7],[14,24],[14,50],[14,76]]};
+
+const toast=t=>{const e=$('#toast');e.textContent=t;e.hidden=false;clearTimeout(tt);tt=setTimeout(()=>e.hidden=true,3500)};
+const nm=i=>V.seats[i]>=0?V.names[V.seats[i]]:'Bot '+(i+1);
+const pic=(c,cls='',tag='div',x='')=>`<${tag} class="card ${red(c[1])?'r':''} ${cls}" ${x}><u>${rk(c)}<small>${SY[c[1]]}</small></u><s>${SY[c[1]]}</s></${tag}>`;
+const uTxt=u=>SY[u]||(u==='P'?'-Pass':u==='NT'?' NT':' NS');
+const raise=c=>c.p?'+'+c.p:'+';
+const cTxt=c=>c.t==='pass'?'Pass':c.t==='dbl'?'Double':c.t==='rdbl'?'Redouble':c.p!==undefined?(c.o==='sn'?SY[c.u]+raise(c):raise(c)+uTxt(c.u).trim()):c.o==='sn'?SY[c.u]+' '+c.n:c.n+uTxt(c.u)+(c.up?'↑':'');
+const WORD={S:'spades',H:'hearts',C:'clubs',D:'diamonds',NT:'no trump',NS:'noes',P:'pass'};
+const cSay=c=>c.t==='pass'?'pass':c.t==='dbl'?'double':c.t==='rdbl'?'redouble':(q=>c.o==='sn'?WORD[c.u]+' '+q:q+' '+WORD[c.u])(c.p!==undefined?'plus '+(c.p||''):c.n);
+// What a call means, in the International conventions
+const mean=c=>{const u=SY[c.u];
+  if(c.t==='pass')return 'Nothing to add for now. They can still call later.';
+  if(c.t!=='bid')return c.t==='dbl'?'Says the bid will fail. Points at stake ×2.':'Throws the double back. Points at stake ×3.';
+  if(c.u==='P')return 'Forced opening. Says nothing about the hand.';
+  if(V.mode==='K')return c.u==='NS'?'Usually: no cards of the suit just bid. Played without trumps if it stands.':`Wants ${u} as trumps${c.up?', and lifts the bid for a bigger reward':''}.`;
+  if(c.u==='NS')return c.p===undefined?'Holds none of the last suit bid.':c.p?`Holds none of the suit bid ${c.p===1?'just before':c.p+' bids back'}.`:'Holds none of a suit nobody has bid yet.';
+  if(c.u==='NT')return 'Three or more Jacks, or one more Jack or 9, without a long suit.';
+  if(c.p===undefined)return c.o==='sn'?`No Jack, but 4 or more ${u}.`:`A Jack with at least 3 other ${u}. A jump of 2 or 3 shows more top cards.`;
+  if(c.o==='sn')return `A single low ${u}: can cut the second round.`;
+  return c.p?`A single ${u}: the Jack, or the highest not yet claimed.`:`2 or 3 ${u}, headed by the Jack or the highest not yet claimed.`};
+
+/* ---------- sound, voice, keeping the screen on ---------- */
+function tone(list){if(!pref.sound||!ac)return;let t=ac.currentTime+.02;for(const[f,d]of list){const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=f;o.type='triangle';g.gain.setValueAtTime(.001,t);g.gain.linearRampToValueAtTime(.35,t+.02);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+d);t+=d*.8}}
+const BELL=[[660,.18],[880,.3]],LOUD=[[880,.16],[1175,.16],[880,.16],[1175,.4]],TICK=[[520,.09]];
+const buzz=p=>{try{navigator.userActivation?.hasBeenActive&&navigator.vibrate?.(p)}catch(e){}};
+function speak(t){if(!pref.voice||!joined||!self.speechSynthesis)return;try{if(speechSynthesis.pending)speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='en-IN';u.rate=1.1;speechSynthesis.speak(u)}catch(e){}}
+async function awake(){try{wake=await navigator.wakeLock?.request('screen')}catch(e){}}
+function flash(who,what){const f=$('#flash');f.innerHTML=`${esc(who)}<b>${esc(what)}</b>`;f.classList.remove('go');void f.offsetWidth;f.classList.add('go')}
+function news(o,n){ // compare two states and tell the player what just happened
+  if(!joined||!o)return;
+  const same=o.gno===n.gno,old=same?(o.calls||[]).length:0,calls=(n.calls||[]).slice(old),mine=n.seat>=0&&n.turn===n.seat&&/bid|play/.test(n.phase)&&!n.bot[n.seat];
+  const turned=mine&&!(same&&o.turn===n.turn&&o.phase===n.phase&&o.tno===n.tno&&o.v>0&&(o.calls||[]).length===(n.calls||[]).length);
+  const after=()=>{
+  if(same&&n.auto&&(!o.auto||o.auto.v!==n.auto.v))toast(n.auto.s===n.seat?'A bot played that turn for you.':`A bot played that turn for ${nm(n.auto.s)}.`);
+  if(n.nud&&n.nud.c!==(same&&o.nud?o.nud.c:0)&&same){const by=n.names[n.nud.by];if(n.nud.s===n.seat){tone(LOUD);buzz([200,80,200,80,300]);flash(by+' is waiting','Your turn!');speak(n.names[n.me]+', your turn please.')}else if(n.nud.by!==n.me)toast(`${by} nudged ${nm(n.nud.s)}.`)}
+  if(!same&&n.phase==='bid')toast('New game dealt.');
+  if(!!n.paused!==!!o.paused)toast(n.paused?`${n.names[n.paused.by]} paused the game.`:'Game resumed.');
+  };
+  const c=calls[calls.length-1];
+  if(c&&(calls.length>1||c.s!==n.seat||n.auto)){flash(nm(c.s),cTxt(c));const len=c.a&&n.clip&&n.clip.id===c.a&&c.s!==n.seat?playClip(n.clip.a):0;
+    if(len){if(turned){setTimeout(()=>tone(BELL),len*1000+150);buzz([90,60,90]);return after()}}else{speak(nm(c.s)+', '+cSay(c)+(turned&&n.phase==='bid'?'. Your call.':''));if(!turned)tone(TICK)}}
+  after();
+  if(turned){tone(BELL);buzz([90,60,90]);if(!c||n.phase!=='bid')speak(n.phase==='bid'?'Your call.':'Your turn.')}
+}
+const contract=()=>V.high?`${V.high.n}${uTxt(V.high.u).replace('-Pass',V.phase==='bid'?'-Pass':' NT').replace(' NS',V.phase==='bid'?' NS':' NT')}${['',' ×2',' ×3'][V.dbl||0]}`:'';
+
+/* ---------- talking to the server ---------- */
+function take(r){
+  if(!r)return;
+  if(r.err){toast(r.err);if(V){V.v=-1;fresh()}return}
+  if(r.fresh)return newTable();
+  if(r.denied)return V=null,over.innerHTML='',app.innerHTML='<div class="home"><h1>Endeavour 56</h1><p>This table is private. Open the link that the host sent you on WhatsApp.</p></div>';
+  if(r.key){KEY=r.key;history.replaceState(null,'','#'+KEY)}
+  if(r.same){if(V&&String(V.on)!==String(r.on)){V.on=r.on;draw()}return}
+  if(V&&r.v<V.v)return;
+  const grew=V&&r.gno===V.gno&&r.tno>V.tno;
+  if(!V)seenChat=r.cn||0;
+  if(!V||r.v!==V.v)quiet=Date.now();
+  if(V&&(r.gno!==V.gno||r.phase!==V.phase||r.turn!==V.turn)){bid={};sel=''}
+  if(r.clip){clips[r.clip.id]=r.clip.a;clipId=r.clip.id}
+  const was=V;V=r;t0=Date.now()-(r.wait||0);news(was,r);
+  if(grew){hold=Date.now()+2600;setTimeout(draw,2650)}
+  draw();
+}
+const net=ok=>{fails=ok?0:fails+1;$('#net').hidden=fails<2};
+async function send(req){
+  if(busy)return;busy=true;
+  try{const r=await call(req);busy=false;net(1);take(r)}catch(e){busy=false;net(0);toast('That did not go through. Checking the table…');if(V)V.v=-1;fresh()}
+  draw();
+}
+// a quick look at the table, outside the long wait below
+async function fresh(){try{const r=await call({op:'poll',v:V?V.v:-1});net(1);take(r)}catch(e){net(0)}}
+async function loop(){
+  if(running)return;running=true;
+  while(true){
+    try{const r=await call({op:'poll',v:V?V.v:-1,hold:!window.LOCAL&&!!V});net(1);take(r);if(r.fresh||r.denied)break}
+    catch(e){net(0)}
+    await new Promise(z=>setTimeout(z,window.LOCAL?350:fails?2500:Date.now()-quiet>900000?6000:150));
+  }
+  running=false;
+}
+
+/* ---------- calling by voice ---------- */
+// Turns heard words into a call: "28 hearts", "28 nose", "plus one clubs", "hearts 29", "pass", "double"
+const NUMW={one:1,won:1,two:2,to:2,too:2,three:3,tree:3,four:4,for:4,five:5,six:6,sex:6,seven:7,eight:8,ate:8,nine:9,twenty:20,thirty:30,dirty:30,forty:40,fourty:40,fifty:50};
+const HEAR=[['NT',/\bno[ -]?(?:trumps?|trams?|drums?)\b|\bn ?t\b|\bwithout trumps?\b/g],['NS',/\b(?:noes|nose|noses|knows|know|nos|noise|knows|now|no|n ?s)\b/g],
+ ['S',/\b(?:spades?|spate|speeds?|spayed|spared?|ispade)\b|♠/g],['H',/\b(?:hearts?|harts?|hurts?|hards?|hots?|heads?)\b|♥|❤/g],['C',/\b(?:clubs?|clubbs?|cubs?|klubs?|clothes|clover|clove|claps?|flowers?)\b|♣/g],['D',/\b(?:diamonds?|dimonds?|daimonds?|dimands?|dice|demons?)\b|♦/g]];
+function parseCall(text){
+  let t=' '+String(text).toLowerCase().replace(/\ufe0f/g,'').replace(/(\d)([a-z♠♥❤♣♦])/g,'$1 $2').replace(/(\d) ?- ?/g,'$1 ').replace(/[.,!?'’"]/g,' ')+' ';
+  if(/\bre[ -]?double/.test(t)||/\bdouble\b/.test(t))return /\d|\b(?:hearts?|spades?|clubs?|diamonds?)\b/.test(t)?null:{t:'dbl'};
+  const us=[];for(const[u,re]of HEAR)t=t.replace(re,(m,i)=>{us.push(u);return ' @'+u+' '});
+  t=t.replace(/\b(?:plus|place|plush|bless)\b/g,' + ').replace(/\+/g,' + ').replace(/-/g,' ');
+  const pass=/\b(?:pass|passed|paas|past|bus|pas)\b/.test(t),w=[];
+  for(let x of t.split(/\s+/)){if(!x)continue;const n=/^\d+$/.test(x)?+x:NUMW[x];
+    if(n!==undefined){const l=w[w.length-1];if(typeof l==='number'&&l>=20&&l%10===0&&n<10&&l<60)w[w.length-1]=l+n;else w.push(n)}else if(x==='+'||x[0]==='@')w.push(x)}
+  const ns=w.filter(x=>typeof x==='number'),plus=w.includes('+');
+  if(us.length>1||ns.length>1||w.filter(x=>x==='+').length>1)return null;
+  if(pass)return us.length||plus?null:!ns.length?{t:'pass'}:ns[0]===28?{t:'bid',n:28,u:'P',o:'ns'}:null;
+  if(!us.length)return null;
+  const u=us[0],at=w.findIndex(x=>x==='@'+u),c={t:'bid',u,o:w.findIndex(x=>typeof x==='number'||x==='+')<at?'ns':'sn'};
+  if(plus){if((ns[0]||0)>4)return null;c.p=ns[0]||0}else if(ns.length&&ns[0]>=28&&ns[0]<=56)c.n=ns[0];else return null;
+  return c;
+}
+// Is it allowed right now? Returns a reason if not. The table checks again anyway.
+function whyNot(c){const o=V.opt||{},K=V.mode==='K',val=c.p!==undefined?(V.high?V.high.n:27)+Math.max(1,c.p):c.n;
+  if(c.t==='pass')return o.pass?'':'You must open. Say “28 pass” if you have nothing to call.';
+  if(c.t==='dbl')return o.dbl?'':'You cannot double now.';
+  if(!o.bid)return 'No higher bid is allowed now.';
+  if(c.u==='P')return V.high||K?'28-Pass is only for the opening call.':'';
+  if(val<o.min||val>56)return `You need at least ${o.min}.`;
+  if(o.top&&(!o.top.includes(val)||c.u!==V.high.u))return 'You can only lift your own bid to '+o.top.join(', ')+'.';
+  if(SY[c.u]&&!V.hand.some(x=>x[1]===c.u))return `You hold no ${WORD[c.u]}.`;
+  if(!SY[c.u]&&c.o==='sn')c.o='ns';
+  if(K&&(c.p!==undefined||c.o==='sn'||c.u==='NT'))return 'Kerala rules: only a number then a suit, or a number then Noes.';
+  return ''}
+const vox={open:false,mic:null,on:false,wait:0,tick:0,clip:'',pre:false,solo:false,rec:null,text:''};
+try{vox.solo=localStorage.getItem('e56solo')==='1'}catch(e){}
+const vmsg=h=>{const m=$('#vm');if(m)m.innerHTML=h};
+const chosen=()=>bid.u&&(bid.n||bid.p!==undefined)?{t:'bid',n:bid.n,p:bid.p,u:bid.u,o:bid.o}:null;
+function stopVox(){clearTimeout(vox.wait);clearInterval(vox.tick);vox.tick=0}
+function closeVox(){stopVox();vox.open=false;vox.clip='';vox.text='';vox.rec?.cancel();vox.rec=null;if(vox.on)vox.mic?.stop();const i=$('#vt');if(i){i.value='';i.blur()}vmsg('')}
+function confirmCall(c){ // a short countdown, so a mishearing can be stopped
+  stopVox();const no=whyNot(c);if(no)return vmsg(esc(no));
+  const val=c.p!==undefined?(V.high?V.high.n:27)+Math.max(1,c.p):c.n;
+  if(c.t==='bid'&&c.u!=='P'){bid={u:c.u,n:c.n,p:c.p,o:c.o};pad(true)}
+  let left=vox.clip?2:3;const label=c.t==='dbl'?(V.dbl===1?'Redouble':'Double'):cTxt({...c,n:val})+(c.p!==undefined?` (${val})`:'');
+  const show=()=>vmsg(`Calling <b>${label}</b>${vox.clip?' in your voice':''} in ${left}… <button data-do="vno" style="min-height:36px">Stop</button>`);show();
+  vox.tick=setInterval(()=>{if(!V.act||V.phase!=='bid')return closeVox();if(--left>0)return show();const clip=vox.clip;closeVox();send({op:'bid',call:c,clip:clip||undefined})},1000);
+}
+function heard(text,quick){ // wait for the speaker to finish
+  stopVox();if(!text.trim())return voxHelp();
+  vox.wait=setTimeout(()=>{const c=parseCall(text);
+    if(!c)return vmsg(`Heard “${esc(text.trim().slice(0,40))}”. Say a number and a suit, such as 29 hearts.`);
+    confirmCall(c)},quick?250:1000)}
+const voxHelp=()=>vmsg(vox.on?'Listening… say your call, such as “28 hearts” or “pass”.':vox.mic?'Tap Speak and say your call.':'Tap the microphone on your keyboard and say your call, such as “28 hearts”, “28 noes” or “pass”.');
+const micState=on=>{vox.on=on;$('#vt')?.classList.toggle('on',on);if(vox.open&&!vox.tick&&!$('#vt')?.value)voxHelp()};
+const micText=(t,final)=>{if(!vox.open)return;const i=$('#vt');if(i)i.value=t;heard(t,final)};
+
+/* The player's real voice: 12,000 samples a second, one byte each (mu-law), so any phone can play it.
+   Automatic volume is switched off on purpose: loud stays loud and soft stays soft. */
+const RATE=12000,MAXS=5;
+const muE=x=>{const s=x<0?0x80:0;let v=Math.min(32635,Math.abs(x)*32767|0)+132,e=7;for(let m=0x4000;e>0&&!(v&m);e--,m>>=1);return ~(s|e<<4|v>>e+3&15)&255};
+const muD=b=>{b=~b&255;const e=b>>4&7,v=((b&15)<<3)+132<<e;return(b&128?132-v:v-132)/32768};
+function toClip(pcm,rate){const n=Math.floor(pcm.length*RATE/rate),k=rate/RATE;let s='';for(let i=0;i<n;i++){let a=0,c=0;for(let j=i*k|0,z=Math.max(j+1,(i+1)*k|0);j<z&&j<pcm.length;j++){a+=pcm[j];c++}s+=String.fromCharCode(muE(c?a/c:0))}return btoa(s)}
+const clips={};let clipId='';
+function playClip(a){if(!pref.sound||!ac)return 0;try{const s=atob(a),b=ac.createBuffer(1,s.length,RATE),d=b.getChannelData(0);for(let i=0;i<s.length;i++)d[i]=muD(s.charCodeAt(i));const n=ac.createBufferSource(),g=ac.createGain();g.gain.value=1.6;n.buffer=b;n.connect(g).connect(ac.destination);ac.resume?.();self.speechSynthesis?.cancel();n.start();return b.duration}catch(e){return 0}}
+async function record(onLive,onEnd){
+  const st=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:false}});
+  await ac.resume?.();const src=ac.createMediaStreamSource(st),p=ac.createScriptProcessor(2048,1,1),bufs=[],rate=ac.sampleRate;let len=0,first=-1,lastV=0,done=false,peak=0;
+  const end=ok=>{if(done)return;done=true;p.onaudioprocess=null;src.disconnect();p.disconnect();st.getTracks().forEach(t=>t.stop());if(!ok)return;
+    if(first<0)return onEnd('');const all=new Float32Array(len);let o=0;for(const b of bufs){all.set(b,o);o+=b.length}onEnd(toClip(all.subarray(Math.max(0,first-rate*.2),Math.min(len,lastV+rate*.35)),rate))};
+  p.onaudioprocess=e=>{const d=e.inputBuffer.getChannelData(0);let q=0;for(let i=0;i<d.length;i++)q+=d[i]*d[i];q=Math.sqrt(q/d.length);bufs.push(new Float32Array(d));
+    if(q>.012){if(first<0)first=len;lastV=len+d.length}len+=d.length;const m=$('#vb');if(m)m.style.width=Math.min(100,q*600)+'%';
+    if(first>=0&&len-lastV>rate*1.1||len>rate*MAXS)end(true)};
+  src.connect(p);p.connect(ac.destination);onLive();return{stop:()=>end(true),cancel:()=>end(false)};
+}
+const canRec=!window.LOCAL&&!!navigator.mediaDevices?.getUserMedia&&(window.top===window||!!(document.permissionsPolicy||document.featurePolicy)?.allowsFeature('microphone'));
+const Heard=window.SpeechRecognition||window.webkitSpeechRecognition;
+// Speak: records the voice and, where the phone can do both at once, works out the call from it.
+// With a call already picked on the buttons, it only records.
+async function speakCall(){
+  if(vox.rec){vox.rec.stop();return}
+  stopVox();vox.clip='';vox.text='';vox.open=true;$('#vox').hidden=false;$('#vt').value='';$('#vt').hidden=true;
+  const pick=chosen(),listen=!pick&&!vox.solo&&!!Heard;let sr=null,srDone=!listen,recDone=false;
+  try{speechSynthesis.cancel()}catch(e){}vmsg('Opening the microphone…');
+  const settle=()=>{if(!vox.open||!recDone||!srDone)return;vox.rec=null;pad(true);
+    if(!vox.clip&&vox.text&&!vox.solo){vox.solo=true;try{localStorage.setItem('e56solo','1')}catch(e){}} // this phone cannot do both: keep the voice from now on
+    if(pick)return vox.clip?confirmCall(pick):vmsg('I could not hear you. Tap Speak and try again, or tap Call to go without voice.');
+    const c=vox.text&&parseCall(vox.text);if(c)return confirmCall(c);
+    if(vox.clip)return vmsg('Your voice is ready <button data-do="vme" style="min-height:36px">Listen</button><br>Now tap your call below'+(vox.text?` (I heard “${esc(vox.text.slice(0,30))}”)`:'')+'.');
+    vmsg('I could not hear you. Tap Speak and try again.')};
+  try{
+    vox.rec=await record(()=>{if(!vox.open)return;vmsg((pick?`Say your call: <b>${cTxt({...pick,n:pick.n||(V.high?V.high.n:27)+Math.max(1,pick.p)})}</b>`:'<b>Speak now</b>')+'<div style="height:8px;background:#234e5c;border-radius:4px;margin:6px 0"><div id="vb" style="height:8px;width:0;background:var(--hot);border-radius:4px"></div></div>');pad(true)},clip=>{vox.clip=clip;recDone=true;if(sr&&!srDone){try{sr.stop()}catch(e){}setTimeout(()=>{srDone=true;settle()},1500)}settle()});
+    if(!vox.open){vox.rec.cancel();vox.rec=null;return}
+  }catch(e){closeVox();return toast('The microphone is off for this page. Allow it in the browser, or tap your call.')}
+  pad(true);
+  if(listen)try{sr=new Heard();sr.lang='en-IN';sr.interimResults=true;sr.maxAlternatives=1;sr.onresult=e=>{let t='';for(const x of e.results)t+=x[0].transcript+' ';vox.text=t.trim()};
+    const fin=()=>{if(srDone)return;srDone=true;settle()};sr.onend=fin;sr.onerror=fin;sr.start()}catch(e){srDone=true}
+}
+function openVox(){if(canRec&&ac)return speakCall();vox.open=true;const i=$('#vt');$('#vox').hidden=false;i.hidden=false;i.value='';stopVox();
+  if(vox.mic){vox.on?vox.mic.stop():vox.mic.start()}else i.focus();voxHelp()}
+
+/* ---------- drawing ---------- */
+function draw(){
+  if(!V)return;
+  if(!joined)return door();
+  if(V.phase==='lobby'){lobby();return drawSheet()}
+  if(!$('#table'))app.innerHTML='<header></header><div id="table"></div><div id="say"><span></span><button id="hn" data-hint hidden>Hint</button></div><div id="vox" hidden><input id="vt" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" placeholder="28 hearts" aria-label="Say or type your call"><button id="vx">Close</button><div id="vm" role="status"></div></div><div id="pad" hidden></div><div id="hand"></div>';
+  const unread=(V.cn||0)-seenChat,holding=Date.now()<hold&&V.last,over_=V.phase==='done'||V.phase==='over';
+  const pts=V.pts&&V.showPts?` · ${V.pts[0]}–${V.pts[1]} pts`:'';
+  $('header').innerHTML=`<button class="ic" data-s="menu" aria-label="Menu">Menu</button><span class="sc ta">A ${V.score[0]}</span><div id="con">${V.phase==='play'||over_?`<b>${contract()}</b> ${esc(nm(V.high.s))}<br>`:''}<span>Game ${V.gno}/${V.games}${V.phase==='play'?` · Trick ${V.tno+1}/${V.size===8?6:8}`:''}${pts}</span></div><span class="sc tb">B ${V.score[1]}</span><button class="ic" data-s="chat" aria-label="Chat">Chat${unread>0?`<i>${unread}</i>`:''}</button>`;
+  const n=V.size,base=V.seat>=0?V.seat:0,at=s=>POS[n][(s-base+n)%n],lc={};
+  (V.calls||[]).forEach(c=>lc[c.s]=c);
+  let h='<div id="felt"></div>';
+  for(let s=0;s<n;s++){
+    const[x,y]=at(s),me=V.seats[s],off=me>=0&&V.on[me]!==1,turn=!holding&&!over_&&V.turn===s;
+    h+=`<div data-seat-i="${s}" class="seat ${s%2?'tb':'ta'} ${turn?'turn':''} ${off?'off':''}" style="left:${x}%;top:${y}%">${s===V.dealer?'<em title="Dealer">D</em>':''}<span class="nm">${esc(nm(s))}${V.bot[s]&&me>=0?' (bot)':''}</span>${off&&!V.bot[s]?`<span class="st">${V.on[me]===2?'away':'offline'}</span>`:''}${V.phase==='bid'&&lc[s]?`<b>${cTxt(lc[s])}${lc[s].a?' <i class="wv" title="Tap to hear it again"></i>':''}</b>`:''}</div>`;
+  }
+  let cards=V.trick||[],win=-1;
+  if(holding){cards=V.last.c.map((c,i)=>({s:(V.last.l+i)%n,c}));win=V.last.w}
+  if(!over_||holding)cards.forEach((t,i)=>{
+    let[x,y]=at(t.s);x=50+(x-50)*.41;y=50+(y-50)*(x===50?.56:.92);
+    const id=V.gno+'.'+(V.tno-(holding?1:0))+'.'+i,isNew=!holding&&i===cards.length-1&&id!==shown;
+    if(isNew)shown=id;
+    h+=pic(t.c,(isNew?'new ':'')+(t.s===win?'win':'')).replace('<div ',`<div style="left:${x}%;top:${y}%" `);
+  });
+  h+='<div id="mid">'+(holding?`<span class="p tr">${esc(nm(win))}<b>${V.last.p} pts</b></span>`:V.phase==='bid'?(V.high?`Highest<br><b style="font-size:26px;color:var(--ink)">${contract()}</b><br>${esc(nm(V.high.s))}`:'Bidding'):'')+'</div>';
+  $('#table').innerHTML=h;
+  const mine=V.seat>=0&&V.turn===V.seat&&!holding,act=mine&&(V.phase==='bid'||V.phase==='play')&&!V.bot[V.seat];
+  V.act=act;V.holding=holding;V.ended=over_;sayLine();
+  document.title=(act?'Your turn · ':'')+'Endeavour 56';
+  const hand=V.hand||[],H=$('#hand');
+  const L=act&&V.phase==='play'?V.legal:null,gap=Math.min(-10,Math.floor((app.clientWidth-20-hand.length*60)/Math.max(1,hand.length-1)));
+  H.innerHTML=hand.map((c,i)=>{const no=L&&!L.includes(c);return pic(c,(no?'no ':'')+(sel===i+c?'up':''),'button',`data-c="${i+c}" ${i?`style="margin-left:${gap}px"`:''} ${no||!L?'aria-disabled="true"':''} aria-label="${rk(c)} ${SY[c[1]]}"`)}).join('');
+  pad(act&&V.phase==='bid');if(!(act&&V.phase==='bid')&&vox.open)closeVox();$('#vox').hidden=!(vox.open&&act&&V.phase==='bid');
+  if(over_&&!holding&&sheet===''&&V.closed!==V.gno)sheet='end';
+  if(!over_&&sheet==='end')sheet='';
+  drawSheet();
+}
+const secs=()=>Math.floor((Date.now()-t0)/1000);
+function sayLine(){ // the status line: whose turn, how long, and what you can do about it
+  const E=$('#say');if(!E||!V)return;
+  const s=V.turn,t=secs(),r=V.seats[s],bot=V.bot[s],on=r>=0?V.on[r]:1,live=/bid|play/.test(V.phase)&&!V.holding;
+  let cls='',txt='',btn='';
+  if(V.paused){txt=`Paused by ${V.names[V.paused.by]}`;btn='<button data-do="pause">Resume</button>'}
+  else if(V.ended&&!V.holding)txt=V.phase==='done'?`Next game in ${Math.max(0,25-t)}s`:'';
+  else if(V.seat>=0&&V.bot[V.seat]){txt='A bot is playing your cards';btn='<button data-do="back">I am back</button>'}
+  else if(V.act){cls='me';const left=V.limit?V.limit-t:999;
+    txt=(V.phase==='bid'?(V.high?`Your call. Highest ${contract()}, ${nm(V.high.s)}`:'Your call: you open'):sel?'Tap it again to play':'Your turn: tap a card')+(left<=30?` · ${Math.max(0,left)}s left`:'');
+    if(V.phase==='play')btn='<button data-hint>Hint</button>'}
+  else if(live&&s>=0){const n=nm(s),bad=!bot&&on!==1&&t>5;
+    if(bad||(!bot&&t>=20))cls='late';
+    txt=(bad?(on===2?`${n} has left the game screen`:`${n} has lost connection`):`Waiting for ${n}`)+(t>=10&&!bot?` · ${t}s`:'')+(V.seat<0?' (you are watching)':'');
+    if(!bot&&(t>=20||bad)){btn='<button data-do="nudge">Nudge</button>';if(V.host&&!window.LOCAL)btn+=wa(r,'It is your turn at the 56 table.','<span>WhatsApp</span>')+'<button data-do="skip">Bot plays this turn</button>'}}
+  const h=`<span>${esc(txt)}</span>${btn}`;
+  if(E.className!==cls)E.className=cls;if(E._h!==h){E._h=h;E.innerHTML=h}
+  if(V.act&&t>=20&&Date.now()-Math.max(alarm,t0)>=20000){alarm=Date.now();tone(LOUD);buzz([200,80,200])}
+}
+setInterval(sayLine,1000);
+const wa=(i,t,label)=>`<a class="wa" target="_blank" rel="noopener" href="https://wa.me/${V.phones?.[i]||''}?text=${encodeURIComponent(t)}">${label}</a>`;
+const host_=u=>/zoom/.test(u)?'Zoom':/teams/.test(u)?'Teams':'Google Meet';
+const meetBtn=()=>V.meet?`<a class="big" target="_blank" rel="noopener" href="${esc(V.meet)}">Join the ${host_(V.meet)} call</a>`:'';
+function door(){
+  if($('#door'))return;
+  app.innerHTML=`<div class="home" id="door"><h1>Hello ${esc(V.names[V.me])}</h1><p>${V.phase==='lobby'?'The table is open.':'A game is on.'} You will hear each player’s own voice when they call, and a bell when it is your turn.</p>${V.meet?'<p>Join the call first, then come back to this page.</p>'+meetBtn():''}<button class="go big" data-do="join" style="color:#1b2a10;background:var(--hot)">Take my seat</button></div>`;
+}
+function pad(on){
+  const P=$('#pad');P.hidden=!on;if(!on)return;
+  const o=V.opt||{},hand=V.hand,K=V.mode==='K',keep=$('.num')?.scrollLeft||0,has=u=>hand.some(c=>c[1]===u);
+  if(o.top)bid.u=V.high.u,bid.o='ns';
+  const numbered=bid.n||bid.p!==undefined,sn=bid.o==='sn';
+  const b=(u,t,ok,c='')=>`<button data-u="${u}" class="${c} ${bid.u===u?'on':''}" ${ok&&o.bid&&(!o.top||u===V.high.u)?'':'disabled'}>${t}</button>`;
+  let nums=K?'':[0,1,2,3,4].map(p=>`<button data-p="${p}" class="pl_ ${bid.p===p?'on':''}" ${(V.high?V.high.n:27)+Math.max(1,p)<=56?'':'disabled'}>+${p||''}</button>`).join('');
+  if(o.bid)for(let i=o.min;i<=56;i++)if(!o.top||o.top.includes(i))nums+=`<button data-n="${i}" class="${bid.n===i?'on':''}">${i}</button>`;
+  const ready=o.bid&&bid.u&&numbered,val=bid.p!==undefined?(V.high?V.high.n:27)+Math.max(1,bid.p):bid.n;
+  P.innerHTML=`<div class="row su">${b('S','♠',has('S'))}${b('H','♥',has('H'),'r')}${b('C','♣',has('C'))}${b('D','♦',has('D'),'r')}${K?'':b('NT','NT',numbered&&!sn,'t')}${b('NS','NS',K||numbered&&!sn,'t')}</div>
+  <div class="row num">${nums||'<p style="margin:10px auto">No higher bid is allowed now.</p>'}</div>
+  <div class="row act"><button data-do="speak" class="${vox.open?'on':''}">${vox.rec?'Done':'Speak'}</button><button data-hint>Hint</button><button data-b="dbl" ${o.dbl?'':'disabled'}>${V.dbl===1?'Redouble':'Double'}</button>${o.pass?'<button data-b="pass">Pass</button>':'<button data-b="p28">28-Pass</button>'}<button class="go" data-b="go" ${ready?'':'disabled'}>${ready?'Call '+cTxt({t:'bid',n:val,p:bid.p,u:bid.u,o:bid.o})+(bid.p!==undefined?` (${val})`:''):'Call'}</button></div>`;
+  $('.num').scrollLeft=keep;
+}
+function lobby(){
+  app.innerHTML=`<div class="home"><h1>Endeavour 56</h1><p>${V.host?'Send each person their link, then deal.':'Waiting for '+esc(V.names[0])+' to deal.'}</p>
+  <div class="g2">${V.names.map((n,i)=>`<div style="padding:12px;border-radius:10px;background:${V.on[i]===1?'#1f8a56':'var(--deep)'}">${esc(n)}<br><small>${V.on[i]===1?'Here':V.on[i]?'In another app':'Not here yet'}</small></div>`).join('')}</div>
+  <div style="height:14px"></div>${meetBtn()}<div class="acts">${V.host?'<button data-s="links">Player links</button><button data-s="call">Video call</button><button class="go" data-s="table">Set up and deal</button>':''}</div></div>`;
+}
+function newTable(){
+  app.innerHTML=`<form class="home" id="mk"><h1>Endeavour 56</h1><p>Name the group. Each person gets a private link; nobody else can join.</p>${Array.from({length:8},(_,i)=>`<input id="n${i}" maxlength="14" autocomplete="off" placeholder="${i?'Player '+(i+1):'Your name (host)'}" aria-label="Player ${i+1}">`).join('')}<button class="go" style="width:100%">Create the table</button></form>`;
+}
+const link=i=>location.origin+location.pathname+'#'+V.links[i];
+function drawSheet(){
+  // do not redraw a sheet someone is typing in
+  const f=document.activeElement;
+  if(sheet&&over.dataset.s===sheet&&f&&over.contains(f)&&/INPUT|SELECT/.test(f.tagName)){if(sheet==='chat')msgs();return}
+  const top=over.dataset.s===sheet&&$('.sheet')?.scrollTop||0;
+  over.dataset.s=sheet;
+  if(!sheet)return over.innerHTML='';
+  const X=t=>`<h2>${t}<button data-s="">Close</button></h2>`;let h='';
+  if(sheet==='menu')h=X('Menu')+meetBtn()+`<div class="g2"><button data-s="last" ${V.last?'':'disabled'}>Last trick</button><button data-s="log">Match log</button><button data-s="rules">Rules and scoring</button><button data-do="pause">${V.paused?'Resume':'Pause the game'}</button><button data-s="snd">Sound and voice</button><button data-s="mean">What the calls mean</button>${V.host&&!window.LOCAL?'<button data-s="call">Video call</button><button data-s="links">Player links</button><button data-s="bots">Bot for a seat</button>':''}${V.host?`<button data-s="table">New match</button><button data-do="redeal" ${V.phase==='bid'||V.phase==='play'?'':'disabled'}>Redeal this game</button>`:''}</div>`;
+  if(sheet==='last')h=X('Last trick')+trick(V.last);
+  if(sheet==='log')h=X('Match log')+score()+hist()+((V.tricks||[]).length?'<h3>Tricks in this game</h3>'+V.tricks.map(trick).join(''):'')+(V.calls?'<h3>Bids in this game</h3><p>'+V.calls.map(c=>esc(nm(c.s))+' '+cTxt(c)).join(', ')+'</p>':'');
+  if(sheet==='end'){const r=V.result,t=r.win?'B':'A',o=V.phase==='over',d=V.score[0]-V.score[1];
+    h=`<h2>${o?(d?`Team ${d>0?'A':'B'} wins the match`:'The match is tied'):`Team ${t} wins the game`}<button data-s="" data-close>Table</button></h2><p>${esc(nm(V.high.s))} bid ${contract()} and Team ${V.high.s%2?'B':'A'} took ${r.got} points: bid ${r.made?'won':'lost'}. Team ${t} scores ${r.amt}.</p>`+score()+`<div class="acts"><button data-s="log" data-close>See the tricks</button>${!o&&(V.seat>=0||V.host)?'<button class="go" data-do="next">Deal next game</button>':''}${o&&V.host?'<button class="go" data-s="table" data-close>New match</button>':''}</div>`;}
+  if(sheet==='chat'){seenChat=V.cn||0;h=X('Chat')+`<div id="msgs"></div><form id="cf" style="display:flex;gap:8px;margin-top:8px"><input id="ct" maxlength="120" autocomplete="off" aria-label="Message" placeholder="Message everyone"><button class="go">Send</button></form>`}
+  if(sheet==='snd')h=X('Sound and voice')+`<label class="chk"><input type="checkbox" id="ps" ${pref.sound?'checked':''}>Bell and players’ voices</label><label class="chk"><input type="checkbox" id="pv" ${pref.voice?'checked':''}>Read out calls made by tapping</label><p>On a video call with speakers on, one phone speaking is enough. Turn the voice off on the others to avoid echo.</p><button data-do="test">Test</button>`;
+  if(sheet==='mean')h=X('What the calls mean')+((V.calls||[]).length?V.calls.map(c=>`<div class="lg"><span><b>${esc(nm(c.s))}: ${cTxt(c)}</b><br>${mean(c)}</span></div>`).join(''):'<p>No calls yet in this game.</p>');
+  if(sheet==='call')h=X('Video call')+`<p>Start a call in Google Meet, Zoom or Teams and paste its link here. Everyone gets a “Join the call” button.</p><input id="mt" value="${esc(V.meet||'')}" placeholder="https://meet.google.com/…" aria-label="Call link" autocomplete="off"><div class="acts"><a class="big" style="flex:1;margin:0" target="_blank" rel="noopener" href="https://meet.google.com/new">Start a new Meet</a><button class="go" data-do="meet">Save for everyone</button></div>`;
+  if(sheet==='links')h=X('Player links')+`<p>Each link is that person’s seat, so send it only to them. Add a mobile number and WhatsApp opens straight to them; only you can see the numbers.</p>`+V.names.map((n,i)=>`<div class="pl"><div class="g2"><input data-r="${i}" value="${esc(n)}" maxlength="14" aria-label="Name ${i+1}">${i?`<input data-ph="${i}" type="tel" inputmode="tel" value="${esc(V.phones[i])}" placeholder="Mobile" aria-label="Mobile of ${esc(n)}">`:'<span style="align-self:center">You (host)</span>'}<button data-cp="${i}">Copy link</button>${i?wa(i,n+', tap to take your seat at our 56 table: '+link(i),'Send on WhatsApp'):''}</div></div>`).join('')+(V.names.length<8?`<div class="lk"><input data-r="${V.names.length}" placeholder="Add a player" maxlength="14" aria-label="Add a player"><button>Add</button></div>`:'')+`<p>Save your own link too: it is the host’s way back in.</p><h3>Link gone to the wrong person?</h3><div class="g2">${V.names.map((n,i)=>i?`<button data-nk="${i}">New link: ${esc(n)}</button>`:'').join('')}</div>`;
+  if(sheet==='bots')h=X('Bot for a seat')+'<p>If someone steps away, a bot plays their cards until you switch it off.</p><div class="g2">'+V.seats.map((r,s)=>r>=0?`<button data-bot="${s}">${esc(nm(s))}: ${V.bot[s]?'bot playing':'playing'}</button>`:'').join('')+'</div>';
+  if(sheet==='table'){
+    setup=setup||{size:V.size,games:V.games,showPts:!!V.showPts,mode:V.mode||'I',limit:V.limit??120,seats:V.seats.slice()};
+    while(setup.seats.length<setup.size)setup.seats.push(V.names.findIndex((_,i)=>!setup.seats.includes(i)));
+    h=X('Set up the table')+`<div class="g2"><label>Players<select id="sz">${[4,6,8].map(x=>`<option value="${x}" ${x===setup.size?'selected':''}>${x} (${x/2} v ${x/2})</option>`).join('')}</select></label><label>Games in the match<select id="gm">${[4,6,8,12,16,24].map(x=>`<option ${x===setup.games?'selected':''}>${x}</option>`).join('')}</select></label></div><div class="g2" style="margin-top:8px"><label>Bidding rules<select id="md"><option value="I">International</option><option value="K" ${setup.mode==='K'?'selected':''}>Kerala</option></select></label><label>If someone is stuck<select id="lm">${[[60,'Bot after 1 min'],[120,'Bot after 2 min'],[180,'Bot after 3 min'],[0,'Keep waiting']].map(x=>`<option value="${x[0]}" ${x[0]===setup.limit?'selected':''}>${x[1]}</option>`).join('')}</select></label></div><h3>Seats, in turn order</h3><div class="g2">${setup.seats.slice(0,setup.size).map((r,s)=>`<label class="lab ${s%2?'tb':'ta'}">${s%2?'B':'A'}<select id="st${s}" data-seat="${s}"><option value="-1">Bot</option>${V.names.map((n,i)=>`<option value="${i}" ${i===r?'selected':''}>${esc(n)}</option>`).join('')}</select></label>`).join('')}</div><label class="chk"><input type="checkbox" id="sp" ${setup.showPts?'checked':''}>Show points won during play</label><div class="acts"><button data-do="shuffle">Shuffle teams</button><button class="go" data-do="start">${V.phase==='lobby'?'Deal':'Start new match'}</button></div>${V.phase==='lobby'?'':'<p>Starting a new match clears the current score.</p>'}`;}
+  if(sheet==='rules')h=X('Rules and scoring')+`<p>Two teams sit alternately. Two packs, ranked J 9 A 10 K Q. A Jack is 3 points, a 9 is 2, an Ace or 10 is 1: 56 in all. With 8 players each gets 6 cards; with 6 or 4 players, 8 cards (4 players use only J 9 A 10).</p><p>The player after the dealer (D) calls first and leads the first trick, whoever wins the bid. Every bid must be higher than the last. Passing does not put you out. You cannot name a suit you hold no card of.</p>${V.mode==='K'?'<p><b>This table: Kerala rules.</b> Only number and suit, or number and NS. Nobody has to open, but if the first team’s last player also passes it counts as 28 NS. The highest bidder may lift their own bid once, to 40, 48 or 56 in the same suit; after that nobody can go higher. Bidding goes on after a redouble.</p>':'<p><b>This table: International rules.</b> The first player must open; 28-Pass opens with nothing to say. Tap in the order you would speak: number then ♥ calls 29♥, ♥ then number calls ♥29. The + buttons work the same way. Or tap Speak and say it: everyone hears your own voice. You can also pick the call first and then tap Speak to say it. Tap a player’s call to hear it again. A redouble ends the bidding.</p>'}<p>Follow suit if you can; otherwise play anything. The highest trump wins, or the highest card of the suit led. Of two identical cards, the first played wins. The game stops once the bid is made or cannot be made.</p>${[['Bid','Won','Lost'],['28–39','1','2'],['40–47','2','3'],['48–55','3','4'],['56','4','5']].map((r,i)=>`<div class="lg" ${i?'':'style="font-weight:700"'}><span style="flex:2">${r[0]}</span><span style="flex:1">${r[1]}</span><span style="flex:1">${r[2]}</span></div>`).join('')}<p>Double makes it ×2, redouble ×3. When a bid is lost, the other team gets the points.</p>`;
+  over.innerHTML=`<div class="veil"><div class="sheet" role="dialog" aria-modal="true">${h}</div></div>`;
+  $('.sheet').scrollTop=top;if(sheet==='chat')msgs();
+}
+const score=()=>`<div class="g2" style="color:#10252c;font-weight:800;font-size:34px;text-align:center"><div class="ta" style="border-radius:12px;padding:6px">A ${V.score[0]}</div><div class="tb" style="border-radius:12px;padding:6px">B ${V.score[1]}</div></div>`;
+const hist=()=>(V.hist||[]).slice().reverse().map(x=>`<div class="lg"><span>Game ${x.g}: ${esc(x.w||'Bot '+(x.s+1))} ${x.n}${uTxt(x.u)}${['',' ×2',' ×3'][x.d]}, took ${x.got}</span><b>${x.win?'B':'A'} +${x.amt}</b></div>`).join('');
+const trick=t=>t?`<div class="tk">${t.c.map((c,i)=>{const s=(t.l+i)%V.size;return `<div>${esc(nm(s))} <span class="${red(c[1])?'r':''} ${s===t.w?'w':''}">${rk(c)}${SY[c[1]]}</span></div>`}).join('')}<b style="margin-left:auto">${t.p} pts</b></div>`:'';
+function msgs(){const m=$('#msgs');if(!m)return;seenChat=V.cn||0;m.innerHTML=(V.chat||[]).map(c=>`<div><b>${esc(V.names[c.i])}</b> ${esc(c.t)}</div>`).join('')||'<p>No messages yet.</p>';m.scrollTop=1e6}
+
+/* ---------- taps ---------- */
+document.addEventListener('click',e=>{
+  if(e.target.classList.contains('veil')&&sheet!=='table'){if(sheet==='end')V.closed=V.gno;sheet='';return drawSheet()}
+  const seatEl=e.target.closest('[data-seat-i]');if(seatEl&&V?.phase==='bid'){const c=[...V.calls].reverse().find(c=>c.s===+seatEl.dataset.seatI);if(c){if(c.a&&clips[c.a])playClip(clips[c.a]);toast(`${nm(c.s)}, ${cTxt(c)}: ${mean(c)}`)}}
+  const b=e.target.closest('button');if(!b||!V)return;const d=b.dataset;
+  if(d.do==='join'){joined=true;app.innerHTML='';try{ac=new (window.AudioContext||webkitAudioContext)();ac.resume()}catch(x){}tone(TICK);awake();speak('Welcome '+V.names[V.me]);
+    if(V.seat>=0&&V.bot[V.seat]&&V.seats[V.seat]>=0)send({op:'back'});return draw()}
+  if(d.do==='test'){tone(BELL);buzz([90,60,90]);return speak('Subash, 29 hearts. Your call.')}
+  if(d.do==='pause'||d.do==='back'||d.do==='nudge'){if(d.do==='nudge'&&V.turn>=0)toast(`${nm(V.turn)} has been nudged.`);sheet='';return send({op:d.do})}
+  if(b.id==='vx'){closeVox();return draw()}
+  if(d.do==='speak'){openVox();return pad(true)}
+  if(d.do==='vme')return void playClip(vox.clip);
+  if(d.do==='vno'){stopVox();$('#vt').value='';bid={};pad(true);if(canRec){vox.clip='';return vmsg('Stopped. Tap Speak to say it again, or tap your call.')}return vox.mic?voxHelp():(voxHelp(),$('#vt').focus())}
+  if(d.do==='skip')return send({op:'skip',turn:V.turn,v:V.v});
+  if(d.do==='meet'){const u=$('#mt').value;b.focus();return send({op:'meet',u}).then(()=>{if((V.meet||'')===u.trim())toast(u?'Saved. Everyone can join now.':'Call link removed.')})}
+  if('hint' in d){if(busy)return;busy=true;return call({op:'hint'}).then(r=>{busy=false;take(r);const h=r.hint;if(!h)return;
+    if(h.card)sel=V.hand.indexOf(h.card)+h.card;else if(h.call.t==='bid')h.call.u==='P'?toast('Suggests 28-Pass'):bid={u:h.call.u,n:h.call.n,p:h.call.p,o:h.call.o};else toast(h.call.t==='pass'?'Suggests Pass':'Suggests Double');draw()}).catch(()=>{busy=false})}
+  if('s' in d){if('close' in d)V.closed=V.gno;if(d.s==='table'&&sheet!=='table')setup=null;sheet=d.s;if(!sheet&&(V.phase==='done'||V.phase==='over')&&!('close' in d))V.closed=0;document.activeElement?.blur();return draw()}
+  if(d.c){if(!V.legal||V.turn!==V.seat||V.phase!=='play'||busy)return;const c=d.c.slice(-2);if(!V.legal.includes(c)||V.bot[V.seat])return;
+    if(sel!==d.c){sel=d.c;return draw()}
+    hold=0;const i=parseInt(d.c);V.hand=V.hand.filter((_,j)=>j!==i);V.trick=V.trick.concat({s:V.seat,c});V.turn=-1;V.legal=null;sel='';draw();
+    return send({op:'play',card:c})}
+  // the order of taps is the order spoken: suit first or number first
+  if(d.u){if(bid.u===d.u&&!V.opt.top)delete bid.u;else bid.u=d.u;if(!bid.n&&bid.p===undefined)bid.o=V.mode==='K'||!bid.u?'ns':'sn';return draw()}
+  if(d.n||d.p){const k=d.n?'n':'p',v=+(d.n||d.p),was=bid[k];delete bid.n;delete bid.p;if(was!==v)bid[k]=v;if(!bid.u)bid.o='ns';else if(was===v)bid.o=V.mode==='K'?'ns':'sn';return draw()}
+  if(d.b){if(busy)return;const c=d.b==='pass'?{t:'pass'}:d.b==='dbl'?{t:'dbl'}:d.b==='p28'?{t:'bid',n:28,u:'P',o:'ns'}:{t:'bid',n:bid.n,p:bid.p,u:bid.u,o:bid.o};const clip=vox.clip;closeVox();return send({op:'bid',call:c,clip:clip||undefined})}
+  if(d.cp!==undefined){const t=link(+d.cp);return navigator.clipboard.writeText(t).then(()=>toast('Link copied'),()=>toast(t))}
+  if(d.nk)return send({op:'newkey',i:+d.nk}).then(()=>toast('Old link no longer works'));
+  if(d.bot)return send({op:'bot',seat:+d.bot});
+  if(d.do==='next')return send({op:'next',gno:V.gno});
+  if(d.do==='redeal'){sheet='';return send({op:'redeal'})}
+  if(d.do==='shuffle'){const a=setup.seats.slice(0,setup.size);for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}setup.seats=a;return drawSheet()}
+  if(d.do==='start'){const s=setup;sheet='';return send({op:'start',size:s.size,games:s.games,seats:s.seats,showPts:s.showPts,mode:s.mode,limit:s.limit})}
+});
+document.addEventListener('change',e=>{const t=e.target,v=t.value;
+  if(t.dataset.r!==undefined){if(v.trim()){t.blur();send({op:'rename',i:+t.dataset.r,n:v})}return}
+  if(t.dataset.ph!==undefined){t.blur();return send({op:'phone',i:+t.dataset.ph,p:v})}
+  if(t.id==='ps'||t.id==='pv'){pref[t.id==='ps'?'sound':'voice']=t.checked;try{localStorage.setItem('e56p',JSON.stringify(pref))}catch(x){}return}
+  if(!setup)return;
+  if(t.id==='sz')setup.size=+v;else if(t.id==='gm')setup.games=+v;else if(t.id==='md')setup.mode=v;else if(t.id==='lm')setup.limit=+v;else if(t.id==='sp')setup.showPts=t.checked;
+  else if(t.dataset.seat){const s=+t.dataset.seat,r=+v,o=setup.seats.indexOf(r);if(r>=0&&o>=0)setup.seats[o]=setup.seats[s];setup.seats[s]=r}else return;
+  t.blur();drawSheet()});
+document.addEventListener('input',e=>{if(e.target.id==='vt')heard(e.target.value)});
+document.addEventListener('keydown',e=>{if(e.target.id==='vt'&&e.key==='Enter'){e.preventDefault();heard(e.target.value,true)}});
+document.addEventListener('submit',e=>{e.preventDefault();
+  if(e.target.id==='mk'){const names=[...e.target.querySelectorAll('input')].map(i=>i.value);if(!names[0].trim())return toast('Add your own name first.');
+    call({op:'create',names}).then(r=>{joined=true;try{ac=new (window.AudioContext||webkitAudioContext)()}catch(x){}take(r);if(!r.err){sheet='links';draw();loop()}}).catch(()=>toast('Could not reach the table. Try again.'))}
+  if(e.target.id==='cf'){const i=$('#ct'),t=i.value.trim();if(t){i.value='';send({op:'chat',t})}}});
+document.addEventListener('visibilitychange',()=>{if(!V)return;call({op:'seen'}).catch(()=>{});if(!document.hidden){quiet=Date.now();ac?.resume?.();if(joined)awake();fresh()}});
+addEventListener('hashchange',()=>location.reload());
+addEventListener('online',()=>{if(V)fresh()});addEventListener('offline',()=>{$('#net').hidden=false});
+/*LOCALMIC*/
+window.__parse=parseCall;
+loop();
+}
+</script>
+</body></html>
