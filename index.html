@@ -101,7 +101,8 @@ header .sc{border-radius:8px;padding:3px 9px;font-weight:700;color:#10252c;white
 <div id="over"></div><div id="flash" role="status" aria-live="assertive"></div><div id="net" hidden>No connection. Reconnecting…</div><div id="toast" role="status" hidden></div>
 <script>
 {
-let KEY=location.hash.slice(1);
+const keyIn=t=>(String(t).match(/[?&]k=([a-f0-9]{16})\b/)||String(t).match(/(?:^|#)([a-f0-9]{16})\b/)||[])[1]||'';
+let KEY=keyIn(location.search)||keyIn(location.hash);if(location.search)history.replaceState(null,'',location.pathname+(KEY?'#'+KEY:''));
 if(KEY.length!==16)KEY='';
 const $=s=>document.querySelector(s),app=$('#app'),over=$('#over');
 const esc=t=>String(t).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
@@ -165,7 +166,7 @@ function take(r){
   if(!r)return;
   if(r.err){toast(r.err);if(V){V.v=-1;fresh()}return}
   if(r.fresh)return newTable();
-  if(r.denied)return V=null,over.innerHTML='',app.innerHTML='<div class="home"><h1>Endeavour 56</h1><p>This table is private. Open the link that the host sent you on WhatsApp.</p></div>';
+  if(r.denied)return V=null,over.innerHTML='',app.innerHTML='<div class="home"><h1>Endeavour 56</h1><p>This table is private. Open the link that the host sent you on WhatsApp, or paste your link here, old or new.</p><form id="pk"><input id="pl" autocomplete="off" placeholder="Paste your link" aria-label="Paste your link"><button class="go" style="width:100%">Open my seat</button></form></div>';
   if(r.key){KEY=r.key;history.replaceState(null,'','#'+KEY)}
   if(r.same){if(V&&String(V.on)!==String(r.on)){V.on=r.on;draw()}return}
   if(V&&r.v<V.v)return;
@@ -460,6 +461,7 @@ document.addEventListener('change',e=>{const t=e.target,v=t.value;
 document.addEventListener('input',e=>{if(e.target.id==='vt')heard(e.target.value)});
 document.addEventListener('keydown',e=>{if(e.target.id==='vt'&&e.key==='Enter'){e.preventDefault();heard(e.target.value,true)}});
 document.addEventListener('submit',e=>{e.preventDefault();
+  if(e.target.id==='pk'){const k=keyIn($('#pl').value.trim());if(!k)return toast('That does not look like a player link.');location.hash=k;return}
   if(e.target.id==='mk'){const names=[...e.target.querySelectorAll('input')].map(i=>i.value);if(!names[0].trim())return toast('Add your own name first.');
     call({op:'create',names}).then(r=>{joined=true;try{ac=new (window.AudioContext||webkitAudioContext)()}catch(x){}take(r);if(!r.err){sheet='links';draw();loop()}}).catch(()=>toast('Could not reach the table. Try again.'))}
   if(e.target.id==='cf'){const i=$('#ct'),t=i.value.trim();if(t){i.value='';send({op:'chat',t})}}});
